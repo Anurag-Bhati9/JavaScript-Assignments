@@ -1,0 +1,235 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>JavaScript Lab — Anurag Bhati</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg: #080d1a;
+      --panel: rgba(17, 25, 45, .82);
+      --panel-solid: #11192d;
+      --panel-soft: #18233b;
+      --line: rgba(166, 185, 230, .12);
+      --text: #f4f7ff;
+      --muted: #91a0bd;
+      --accent: #8b7cff;
+      --accent-2: #38d9c4;
+      --shadow: 0 24px 70px rgba(0,0,0,.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(93, 78, 220, .20), transparent 34%),
+        radial-gradient(ellipse at 90% 16%, rgba(35, 194, 177, .11), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 13, 26, .78);
+      backdrop-filter: blur(18px);
+      position: relative;
+      z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; color: #fff; font: 700 14px 'Space Grotesk', sans-serif;
+      background: linear-gradient(140deg, #8b7cff, #5b53d8 55%, #35cdbb);
+      box-shadow: 0 8px 24px rgba(112, 96, 255, .3);
+    }
+    .brand-copy { min-width: 0; }
+    .eyebrow { color: var(--accent-2); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
+    h1 { font: 600 17px 'Space Grotesk', sans-serif; letter-spacing: -.3px; }
+    .top-actions { display: flex; align-items: center; gap: 18px; }
+    .student { text-align: right; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .student strong { color: var(--text); font-weight: 600; }
+    .open-btn {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px;
+      color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(139,124,255,.42); border-radius: 10px;
+      background: rgba(139,124,255,.14); transition: .2s ease;
+    }
+    .open-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+    .layout { height: calc(100vh - 76px); display: grid; grid-template-columns: 310px minmax(0,1fr); }
+    .sidebar {
+      min-height: 0; padding: 25px 18px 18px; display: flex; flex-direction: column;
+      background: rgba(13, 20, 37, .78); border-right: 1px solid var(--line);
+    }
+    .side-heading { display: flex; justify-content: space-between; align-items: center; padding: 0 9px; margin-bottom: 17px; }
+    .side-heading span:first-child { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; }
+    .count { color: #c8c2ff; background: rgba(139,124,255,.15); border: 1px solid rgba(139,124,255,.22); border-radius: 20px; padding: 4px 9px; font-size: 10px; font-weight: 700; }
+    .nav-list { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; padding-right: 4px; }
+    .nav-list::-webkit-scrollbar { width: 4px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #35415d; border-radius: 10px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px; min-height: 43px; padding: 8px 11px;
+      color: #9eabc5; text-decoration: none; font-size: 12px; font-weight: 500;
+      border: 1px solid transparent; border-radius: 10px; transition: .18s ease;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,.045); border-color: var(--line); }
+    .nav-link.active {
+      color: #fff; background: linear-gradient(100deg, rgba(139,124,255,.22), rgba(139,124,255,.07));
+      border-color: rgba(139,124,255,.25); box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .num {
+      flex: 0 0 25px; height: 25px; display: grid; place-items: center; border-radius: 7px;
+      background: rgba(255,255,255,.055); color: #aab6d0; font: 600 10px 'Space Grotesk', sans-serif;
+    }
+    .active .num { background: var(--accent); color: white; }
+    .side-footer { margin-top: auto; padding: 17px 10px 2px; color: #687895; font-size: 10px; border-top: 1px solid var(--line); }
+    .side-footer span { color: var(--accent-2); }
+
+    .main { min-width: 0; min-height: 0; padding: 27px 30px 30px; display: flex; flex-direction: column; gap: 18px; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .welcome h2 { font: 600 clamp(20px, 2.3vw, 27px) 'Space Grotesk', sans-serif; letter-spacing: -.8px; }
+    .welcome p { margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .status { display: flex; align-items: center; gap: 8px; color: #a8b7d2; font-size: 11px; white-space: nowrap; }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px rgba(56,217,196,.7); }
+    .browser {
+      min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid rgba(166,185,230,.17); border-radius: 16px;
+      background: #fff; box-shadow: var(--shadow);
+    }
+    .browser-bar {
+      flex: 0 0 45px; display: grid; grid-template-columns: 1fr minmax(120px, 2fr) 1fr;
+      align-items: center; padding: 0 16px; background: #151e32; border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .window-dots { display: flex; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .red { background: #ff6b72; } .yellow { background: #ffc45c; } .green { background: #46d6a2; }
+    .address {
+      justify-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      padding: 6px 17px; border-radius: 7px; background: rgba(255,255,255,.06);
+      color: #aab7ce; font: 10px 'DM Sans', sans-serif;
+    }
+    .browser-label { justify-self: end; color: #667692; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+    iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .layout { height: auto; min-height: calc(100vh - 76px); grid-template-columns: 1fr; }
+      .sidebar { padding: 17px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .nav-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 0 0 5px; }
+      .nav-link { flex: 0 0 auto; white-space: nowrap; }
+      .side-footer { display: none; }
+      .main { min-height: 72vh; padding: 22px 16px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: auto; min-height: 70px; padding: 12px 15px; }
+      .brand-mark { width: 37px; height: 37px; }
+      h1 { font-size: 14px; }
+      .student { display: none; }
+      .open-btn { padding: 9px 11px; font-size: 11px; }
+      .layout { min-height: calc(100vh - 70px); }
+      .welcome { align-items: start; }
+      .welcome p { max-width: 245px; line-height: 1.5; }
+      .status { display: none; }
+      .browser { min-height: 60vh; }
+      .browser-bar { grid-template-columns: 1fr 2fr 1fr; padding: 0 10px; }
+      .browser-label { font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">JS</div>
+      <div class="brand-copy">
+        <div class="eyebrow">Interactive coursework</div>
+        <h1>JavaScript Lab</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="student">Created by <strong>Anurag Bhati</strong><br>BCA · 3rd Semester</div>
+      <a id="newTabLink" class="open-btn" href="Assignment/Ass1.html" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-heading">
+        <span>Assignment library</span>
+        <span class="count">13 programs</span>
+      </div>
+      <nav class="nav-list" id="sidebar" aria-label="JavaScript assignments">
+        <a class="nav-link active" href="Assignment/Ass1.html" target="MAP"><span class="num">01</span>Leap Year Checker</a>
+        <a class="nav-link" href="Assignment/Ass2.html" target="MAP"><span class="num">02</span>Armstrong Number Finder</a>
+        <a class="nav-link" href="Assignment/Ass3.html" target="MAP"><span class="num">03</span>Chess Board Layout</a>
+        <a class="nav-link" href="Assignment/Ass4.html" target="MAP"><span class="num">04</span>Student Details Table</a>
+        <a class="nav-link" href="Assignment/Ass5.html" target="MAP"><span class="num">05</span>Array Min &amp; Max Finder</a>
+        <a class="nav-link" href="Assignment/Ass6.html" target="MAP"><span class="num">06</span>Alphabetical String Sort</a>
+        <a class="nav-link" href="Assignment/Ass7.html" target="MAP"><span class="num">07</span>Password Strength Checker</a>
+        <a class="nav-link" href="Assignment/Ass8.html" target="MAP"><span class="num">08</span>Dynamic Style Customizer</a>
+        <a class="nav-link" href="Assignment/Ass9.html" target="MAP"><span class="num">09</span>Student Form Popup</a>
+        <a class="nav-link" href="Assignment/Ass10.html" target="MAP"><span class="num">10</span>String Combinations</a>
+        <a class="nav-link" href="Assignment/Ass11.html" target="MAP"><span class="num">11</span>Horizontal Menu Bar</a>
+        <a class="nav-link" href="Assignment/Ass12.html" target="MAP"><span class="num">12</span>Image Mouse Events</a>
+        <a class="nav-link" href="Assignment/Ass13.html" target="MAP"><span class="num">13</span>Hover Number Patterns</a>
+      </nav>
+      <div class="side-footer">Built for learning, practice &amp; <span>experimentation.</span></div>
+    </aside>
+
+    <main class="main">
+      <section class="welcome">
+        <div>
+          <h2>Web Development Assignments</h2>
+          <p>Select a program from the library to preview it in the workspace.</p>
+        </div>
+        <div class="status"><i></i> Preview workspace ready</div>
+      </section>
+      <section class="browser" aria-label="Assignment preview">
+        <div class="browser-bar">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <div class="address" id="fileLabel">Assignment/Ass1.html</div>
+          <div class="browser-label">Live preview</div>
+        </div>
+        <iframe src="Assignment/Ass1.html" name="MAP" title="Selected JavaScript assignment"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const links = document.querySelectorAll('.nav-link');
+    const fileLabel = document.getElementById('fileLabel');
+    const newTabLink = document.getElementById('newTabLink');
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+        const path = link.getAttribute('href');
+        fileLabel.textContent = path;
+        newTabLink.href = path;
+      });
+    });
+  </script>
+</body>
+</html>
+'''
+
+out = Path("/mnt/data/redesigned_javascript_lab.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created: {out}")
+
+ 
