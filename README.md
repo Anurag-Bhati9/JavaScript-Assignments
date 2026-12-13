@@ -96,7 +96,7 @@ https://github.com/Anurag-Bhati9/JavaScript-Assignments.git
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd JavaScript-Assignment
+cd Assignment
 ```
 
 ### 3. Launch the Dashboard
@@ -110,7 +110,7 @@ Alternatively, use the **Live Server** extension in Visual Studio Code for a bet
 - Browse all 13 assignments from the dashboard.
 - Interact with the live previews.
 - Use fullscreen mode to view individual assignments.
-- Refer to `JavaScript Assignment.pdf` for complete documentation.
+- Refer to `Assignment.pdf` for complete documentation.
 
 ---
 
@@ -118,7 +118,7 @@ Alternatively, use the **Live Server** extension in Visual Studio Code for a bet
 
 A complete project report is included in this repository.
 
-**File:** `JavaScript Assignment.pdf`
+**File:** `Assignment.pdf`
 
 The documentation contains:
 
