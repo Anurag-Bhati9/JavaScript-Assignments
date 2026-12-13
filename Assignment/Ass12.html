@@ -33,27 +33,27 @@
 <body>
     <div class="image-container">
         <div>
-            <img id="img1" src="../images/Ocean.png">
+            <img id="img1" >
             <p class="label">Click Change -- Border + Image</p>
         </div>
         <div>
-            <img id="img2" src="../images/Ocean.png">
+            <img id="img2" src="image/img.png">
             <p class="label">MouseEnter -- Grow + Shadow</p>
         </div>
         <div>
-            <img id="img3" src="../images/Ocean.png">
+            <img id="img3" src="image/img.png">
             <p class="label">MouseLeave -- Reset Style </p>
         </div>
         <div>
-            <img id="img4" src="../images/Ocean.png">
+            <img id="img4" src="image/img.png">
             <p class="label">Double Click -- Change Image</p>
         </div>
         <div>
-            <img id="img5" src="../images/Ocean.png">
+            <img id="img5" src="image/img.png">
             <p class="label">Contect menu -- Special Border</p>
         </div>
         <div>
-            <img id="img6" src="../images/Ocean.png">
+            <img id="img6" src="image/img.png">
             <p class="label">MouseMove -- Glow Color</p>
         </div>
     </div>
@@ -61,7 +61,7 @@
         let img1 = document.getElementById("img1")
         img1.addEventListener("click" , ()=>{
             img1.style.border = "5px solid #e91e63"
-            img1.src = "../images/Mountain.png"
+            img1.src = "image/img.png"
         })
         let img2 = document.getElementById("img2")
         img2.addEventListener("mouseenter" , ()=>{
@@ -79,11 +79,11 @@
         })
         let img4 = document.getElementById("img4")
         img4.addEventListener("dblclick" , ()=>{
-            img4.src = "../images/Camp.png"
+            img4.src = "image/Img2.png"
             img4.style.border = "5px solid #3f51b5"
         })
         let img5 = document.getElementById("img5")
-        img5.addEventListener("contextmenu" , (e)=>{
+        img5.addEventListener("contextmenu",(e)=>{
             e.preventDefault()
             img5.style.border = "5px dashed #ff9800"
         })
