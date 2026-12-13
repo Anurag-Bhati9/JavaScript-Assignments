@@ -63,7 +63,7 @@ JavaScript-Assignment/
 │
 ├── index.html
 │
-├── JavaScript Assignment.pdf
+├── Assignment.pdf
 │
 └── Assignment/
     ├── Ass1.html
