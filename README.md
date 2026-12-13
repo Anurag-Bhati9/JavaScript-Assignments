@@ -1,6 +1,9 @@
 # 💻 JavaScript Lab Assignments
 
 ### Web Development Practical Portfolio | BCA 3rd Semester
+## 🖥️ Preview
+
+![Project Dashboard](screenshots/dashboard.png)
 
 A collection of **13 interactive Web Development lab assignments** developed using HTML5, CSS3, and Vanilla JavaScript as part of the BCA 3rd Semester curriculum at **Dezyne École College, Ajmer**.
 
