@@ -90,7 +90,7 @@ Follow these steps to run the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Anurag-Bhati9/JavaScript-Assignments.git
+https://github.com/Anurag-Bhati9/JavaScript-Assignments.git
 ```
 
 ### 2. Navigate to the Project Directory
